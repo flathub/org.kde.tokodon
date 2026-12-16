@@ -31,10 +31,16 @@
     "cleanup-commands": [
         "/app/cleanup-BaseApp.sh"
     ],
+    "build-options": {
+        "env": {
+            "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+        }
+    },
     "modules": [
         {
             "name": "qtkeychain",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "archive",
@@ -49,19 +55,19 @@
                 }
             ],
             "config-opts": [
-                "-DCMAKE_INSTALL_LIBDIR=/app/lib",
-                "-DLIB_INSTALL_DIR=/app/lib",
                 "-DBUILD_TRANSLATIONS=NO",
-                "-DBUILD_WITH_QT6=ON"
+                "-DBUILD_WITH_QT6=ON",
+                "-DBUILD_TESTING=OFF"
             ]
         },
         {
             "name": "kunifiedpush",
             "buildsystem": "cmake-ninja",
-            "config-opts": [
-                "-DBUILD_TESTING=OFF"
-            ],
             "builddir": true,
+            "config-opts": [
+                "-DBUILD_TESTING=OFF",
+                "-DKUNIFIEDPUSH_CLIENT_ONLY=ON"
+            ],
             "sources": [
                 {
                     "type": "archive",
@@ -79,6 +85,7 @@
         {
             "name": "tokodon",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DTOKODON_FLATPAK=ON"
